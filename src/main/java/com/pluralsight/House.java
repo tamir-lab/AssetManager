@@ -1,0 +1,60 @@
+package com.pluralsight;
+
+public class House extends  Asset{
+    private String address;
+    private int condition;
+    private int squareFoot;
+    private int lotSize;
+
+    public House(String description, String dateAcquired, double originalCost, String address, int condition, int squareFoot, int lotSIze) {
+        super(description, dateAcquired, originalCost);
+        this.address = address;
+        this.condition = condition;
+        this.squareFoot = squareFoot;
+        this.lotSize = lotSIze;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public int getCondition() {
+        return condition;
+    }
+
+    public void setCondition(int condition) {
+        this.condition = condition;
+    }
+
+    public int getSquareFoot() {
+        return squareFoot;
+    }
+
+    public void setSquareFoot(int squareFoot) {
+        this.squareFoot = squareFoot;
+    }
+
+    public int getLotSIze() {
+        return lotSize;
+    }
+
+    public void setLotSIze(int lotSIze) {
+        this.lotSize = lotSIze;
+    }
+    @Override
+    public double getValue(){
+        switch (condition) {
+            case 1 -> {return 180*squareFoot + 0.25* lotSize;}
+            case 2 -> {return 130*squareFoot +0.25* lotSize;}
+            case 3 -> {return 90*squareFoot + 0.25*lotSize;}
+            case 4 -> {return 80*squareFoot + 0.25*lotSize;}
+            default -> {
+                return getOriginalCost();
+            }
+        }
+    }
+}
